@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臧珂 — 作品集</title>
+<style>
+/* ═══════════ Tokens ═══════════ */
+:root {
+  --accent: #C84A2E;
+  --accent-hover: #A03D22;
+  --accent-light: #E89888;
+  --accent-bg: rgba(200,74,46,0.05);
+  --accent-bg2: rgba(200,74,46,0.10);
+  --accent-bg3: rgba(200,74,46,0.16);
+  --text: #2C2422;
+  --text-secondary: #5E5654;
+  --text-muted: #948C89;
+  --bg: #F5F2F0;
+  --card: #FFFFFF;
+  --card-hover: #FFFCFA;
+  --border: #D8D4D1;
+  --border-light: #E8E4E1;
+  --shadow-sm: 0 1px 3px rgba(44,36,34,0.06);
+  --shadow-md: 0 4px 16px rgba(44,36,34,0.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #E86840;
+    --accent-light: #C84A2E;
+    --accent-bg: rgba(232,104,64,0.08);
+    --accent-bg2: rgba(232,104,64,0.14);
+    --accent-bg3: rgba(232,104,64,0.20);
+    --text: #EBE4E0;
+    --text-secondary: #B5ACA7;
+    --text-muted: #877D78;
+    --bg: #1A1614;
+    --card: #2A2522;
+    --card-hover: #302A27;
+    --border: #3D3633;
+    --border-light: #332E2B;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  body { background-image: radial-gradient(circle, #2A2522 1px, transparent 1px); }
+  .sec { background: rgba(42,37,34,0.88); }
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  max-width: 880px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 15px; line-height: 1.85;   color: var(--text); background: var(--bg);
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); text-decoration: none; }
+strong { color: var(--text); font-weight: 600; }
+::selection { background: var(--accent-bg2); }
+
+/* ═══════════ PAGE TITLE ═══════════ */
+.page-title {
+  text-align: center; padding: 1.5rem 0 2rem;
+  font-size: 1.8rem; font-weight: 800; letter-spacing: -0.02em;
+  color: var(--text);
+}
+.page-title span { color: var(--accent); }
+
+/* ═══════════ LEVEL 1 — Section (collapsible) ═══════════ */
+.sec {
+  margin-bottom: 0.8rem; border-radius: 12px; overflow: hidden;
+  background: rgba(255,255,255,0.82); backdrop-filter: blur(8px);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm); transition: box-shadow 0.35s;
+}
+.sec[open] { box-shadow: var(--shadow-md); }
+.sec > summary {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 1.4rem; cursor: pointer; list-style: none;
+  background: linear-gradient(105deg, var(--accent-bg), transparent 60%);
+  transition: background 0.3s;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--accent-bg3); }
+.sec-num {
+  font-size: 1.8rem; font-weight: 800; color: var(--accent); opacity: 0.6;
+  min-width: 2.5rem; text-align: center; line-height: 1;
+}
+.sec-text { flex: 1; }
+.sec-title { display: block; font-size: 1.2rem; font-weight: 700; color: var(--accent); letter-spacing: -0.01em; }
+.sec-sub { display: block; font-size: 0.78rem; color: var(--text-muted); margin-top: 0.1rem; }
+.sec-arrow {
+  font-size: 0.8rem; color: var(--accent); transition: transform 0.35s;
+  opacity: 0.5; flex-shrink: 0;
+}
+.sec[open] > summary .sec-arrow { transform: rotate(180deg); }
+.sec-body { padding: 0.8rem 1.5rem 1.5rem; }
+
+/* ═══════════ LEVEL 2 — Sub-section ═══════════ */
+.subsec {
+  margin: 0.6rem 0; border-left: 3px solid var(--accent-light);
+  border-radius: 0 8px 8px 0; background: var(--accent-bg);
+  transition: background 0.2s;
+}
+.subsec[open] { background: var(--accent-bg2); }
+.subsec > summary {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.7rem 1rem; cursor: pointer; list-style: none;
+  font-size: 1rem; font-weight: 600; color: var(--text);
+  transition: color 0.2s;
+}
+.subsec > summary::-webkit-details-marker { display: none; }
+.subsec > summary:hover { color: var(--accent); }
+.subsec-icon { font-size: 1rem; flex-shrink: 0; }
+.subsec-arrow {
+  font-size: 0.65rem; margin-left: auto; color: var(--text-muted);
+  transition: transform 0.3s; flex-shrink: 0;
+}
+.subsec[open] > summary .subsec-arrow { transform: rotate(180deg); }
+.subsec-body { padding: 0.5rem 1rem 0.8rem; }
+
+/* ═══════════ LEVEL 3 — Module Card ═══════════ */
+.mod {
+  background: var(--card); border-radius: 10px; padding: 1rem 1.2rem;
+  border: 1px solid var(--border-light); box-shadow: var(--shadow-sm);
+  margin-bottom: 0.7rem; transition: box-shadow 0.2s;
+}
+.mod:hover { box-shadow: var(--shadow-md); }
+.mod-title {
+  font-size: 0.95rem; font-weight: 700; color: var(--accent);
+  margin-bottom: 0.3rem; letter-spacing: -0.01em;
+}
+.mod-desc {
+  font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7;
+  margin-bottom: 0.5rem;
+}
+
+/* ═══════════ LEVEL 4 — Image Gallery ═══════════ */
+.mod-gallery {
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start;
+  margin-top: 0.5rem;
+}
+.mod-gallery img {
+  height: 140px; width: auto; max-width: 100%;
+  border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--border-light);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.mod-gallery img:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+/* ═══════════ Links & Lists ═══════════ */
+.mod a { color: var(--accent); }
+.mod ul, .mod ol { padding-left: 1.2rem; margin: 0.4rem 0; }
+.mod li { margin-bottom: 0.2rem; font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
+
+/* ═══════════ Text-heavy modules ═══════════ */
+.mod-text { padding: 0.2rem 0; }
+.mod-text h4 {
+  display: flex; align-items: center; gap: 0.4rem;
+  font-size: 0.9rem; font-weight: 700; color: var(--text);
+  margin: 0.8rem 0 0.3rem; padding-left: 0.2rem;
+}
+.mod-text h4 .h4-icon { font-size: 0.85rem; flex-shrink: 0; }
+.mod-text p {
+  font-size: 0.88rem; color: var(--text-secondary); line-height: 1.8;
+  margin-bottom: 0.3rem; padding-left: 1.5rem;
+}
+.mod-text ul { list-style: none; margin: 0.3rem 0 0.5rem; padding-left: 1.5rem; }
+.mod-text li {
+  position: relative; margin-bottom: 0.25rem; font-size: 0.85rem;
+  color: var(--text-secondary); line-height: 1.75;
+}
+.mod-text li::before {
+  content: '▸'; position: absolute; left: -1.2rem;
+  color: var(--accent); font-size: 0.7rem; line-height: 1.75;
+}
+.highlight-box {
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; padding: 0.6rem 1rem; margin-top: 0.8rem;
+}
+.highlight-box p { padding-left: 0; font-weight: 500; }
+.highlight-box strong { color: var(--accent); }
+
+/* ═══════════ Timeline ═══════════ */
+.timeline {
+  position: relative; padding-left: 2rem; margin: 0.8rem 0;
+  border-left: 2px solid var(--accent-bg2);
+}
+.tl-item { position: relative; margin-bottom: 1rem; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot {
+  position: absolute; left: -2.5rem; top: 0.15rem;
+  width: 1rem; height: 1rem; border-radius: 50%;
+  background: var(--accent); border: 2px solid var(--card);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+.tl-label {
+  font-size: 0.78rem; font-weight: 700; color: var(--accent);
+  text-transform: uppercase; letter-spacing: 0.05em;
+  margin-bottom: 0.15rem;
+}
+.tl-title {
+  font-size: 0.9rem; font-weight: 600; color: var(--text);
+  margin-bottom: 0.2rem;
+}
+.tl-desc {
+  font-size: 0.85rem; color: var(--text-secondary); line-height: 1.7;
+}
+
+/* ═══════════ LIGHTBOX ═══════════ */
+.lb { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(0,0,0,0.94); backdrop-filter: blur(20px); align-items: center; justify-content: center; cursor: zoom-out; }
+.lb.on { display: flex; }
+.lb img { max-width: 93vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); cursor: default; }
+.lb-close { position: absolute; top: 1.5rem; right: 1.5rem; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.1); border: none; color: #fff; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width: 640px) {
+  body { padding: 1.5rem 1rem 4rem; font-size: 14px; }
+  .page-title { font-size: 1.4rem; padding: 1rem 0 1.5rem; }
+  .sec > summary { padding: 0.9rem 1rem; gap: 0.6rem; }
+  .sec-num { font-size: 1.3rem; min-width: 1.8rem; }
+  .sec-title { font-size: 1.05rem; }
+  .sec-body { padding: 0.5rem 0.8rem 1rem; }
+  .subsec > summary { padding: 0.6rem 0.8rem; font-size: 0.9rem; }
+  .subsec-body { padding: 0.4rem 0.6rem 0.6rem; }
+  .mod { padding: 0.8rem; }
+  .mod-gallery img { height: 100px; }
+  .mod-text p { padding-left: 1rem; }
+    .mod-text h4 { font-size: 0.85rem; }
+    .timeline { padding-left: 1.5rem; }
+    .tl-dot { left: -2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="lb" id="lb" onclick="closeLB()">
+  <button class="lb-close" onclick="closeLB()">&#10005;</button>
+  <img src="" id="lbImg" onclick="event.stopPropagation()">
+</div>
+
+<div class="page-title">臧珂的<span>作品集</span></div>
+
+<!-- ═══════════════════ 01 AI应用能力 ═══════════════════ -->
+<details class="sec">
+<summary>
+  <span class="sec-num">01</span>
+  <div class="sec-text">
+    <span class="sec-title">AI应用能力</span>
+    <span class="sec-sub">AI Application Capability</span>
+  </div>
+  <span class="sec-arrow">▼</span>
+</summary>
+
+<div class="sec-body">
+
+  <!-- 子板块: AI图像、视频与3D建模 -->
+  <details class="subsec">
+  <summary>
+    <span class="subsec-icon">🎨</span>
+    AI图像、视频与3D建模
+    <span class="subsec-arrow">▼</span>
+  </summary>
+  <div class="subsec-body">
+    <p>熟练运用AI进行图文、视频的生成、3D建模，有过AI特效的制作经历，常用软件包括但不限于deepseek、kimi、豆包、chatgpt、midjourney、即梦、可灵等。下方为利用AI制作部分作品展示：</p>
+
+    <div class="mod">
+      <div class="mod-title">AI表情包制作</div>
+      <div class="mod-desc">利用AI生成多风格表情包，九宫格展示多种角色与情绪表达。</div>
+      <div class="mod-gallery">
+        <img src="assets/portfolio_full/image2.png" alt="AI表情包" onclick="openLB(this.src)">
+      </div>
+    </div>
+
+    <div class="mod">
+      <div class="mod-title">AI应援物料设计</div>
+      <div class="mod-desc">结合AI图像生成与文创设计，产出吊卡、文具、数码配件等多品类应援周边。</div>
+      <div class="mod-gallery">
+        <img src="assets/portfolio_full/image3.png" alt="应援物料-吊卡" onclick="openLB(this.src)">
+        <img src="assets/portfolio_full/image4.png" alt="应援物料-吊卡" onclick="openLB(this.src)">
+        <img src="assets/portfolio_full/image8.png" alt="应援物料-文具" onclick="openLB(this.src)">
+        <img src="assets/portfolio_full/image9.png" alt="应援物料-数码" onclick="openLB(this.src)">
+        <img src="assets/portfolio_full/image10.png" alt="应援物料-全览" onclick="openLB(this.src)">
+      </div>
+    </div>
+
+    <div class="mod">
+      <div class="mod-title">AI 3D建模</div>
+      <div class="mod-desc">使用AI工具生成3D角色模型，已完成实体打印，验证了从数字设计到物理成品的完整链路。</div>
+      <div class="mod-gallery">
+        <img src="assets/portfolio_full/image5.png" alt="AI 3D建模" onclick="openLB(this.src)">
+      </div>
+    </div>
+
+    <div class="mod">
+      <div class="mod-title">AI视频制作</div>
+      <div class="mod-desc">AI视频作品，点击链接观看完整视频：<a href="https://v.douyin.com/mS6-jW1jbOQ/" target="_blank">https://v.douyin.com/mS6-jW1jbOQ/</a></div>
+      <div class="mod-gallery">
+        <img src="assets/portfolio_full/image6.jpeg" alt="AI视频1" onclick="openLB(this.src)">
+        <img src="assets/portfolio_full/image7.jpeg" alt="AI视频2" onclick="openLB(this.src)">
+      </div>
+    </div>
+  </div>
+  </details>
+
+  <!-- 子板块: AI编程 -->
+  <details class="subsec">
+  <summary>
+    <span class="subsec-icon">💻</span>
+    AI编程
+    <span class="subsec-arrow">▼</span>
+  </summary>
+  <div class="subsec-body">
+    <p>熟练运用Ai编程，Cursor、deepseek、NoCode等均有涉及。以下为其中3个作品：</p>
+
+    <div class="mod">
+      <div class="mod-title">① SQL代码生成智能体</div>
+      <div class="mod-desc">利用NoCode平台+deepseek的api，将SQL与AI结合，创作出能够根据业务需求自动化进行SQL代码生成的智能体。<br><a href="https://sql-generate-assist.nocode.host" target="_blank">https://sql-generate-assist.nocode.host</a></div>
+      <div class="mod-gallery">
+        <img src="assets/portfolio_full/image11.png" alt="SQL智能体-主界面" onclick="openLB(this.src)">
+        <img src="assets/portfolio_full/image12.png" alt="SQL智能体-项目列表" onclick="openLB(this.src)">
+      </div>
+    </div>
+
+    <div class="mod">
+      <div class="mod-title">② 浏览器插件 — 智能表单填写</div>
+      <div class="mod-desc">利用cursor开发的浏览器插件，是一款表单填写工具，能够实现在秋招、保研过程中快速进行信息的填写工作，目前仍在迭代，正在进行智能的表单识别和一键填写功能的测试。</div>
+      <div class="mod-gallery">
+        <img src="assets/portfolio_full/image13.png" alt="浏览器插件-表单识别" onclick="openLB(this.src)">
+        <img src="assets/portfolio_full/image14.png" alt="浏览器插件-信息填充" onclick="openLB(this.src)">
+        <img src="assets/portfolio_full/image15.png" alt="浏览器插件-简历上传" onclick="openLB(this.src)">
+      </div>
+    </div>
+
+    <div class="mod">
+      <div class="mod-title">③ 智能化文献速读模版</div>
+      <div class="mod-desc">利用kimi的api+飞书多维表格，搭建智能化、自动化的文献速读模版。</div>
+      <div class="mod-gallery">
+        <img src="assets/portfolio_full/image16.png" alt="文献速读模版" onclick="openLB(this.src)">
+      </div>
+    </div>
+  </div>
+  </details>
+
+</div>
+</details>
+
+<!-- ═══════════════════ 02 数据分析和可视化 ═══════════════════ -->
+<details class="sec">
+<summary>
+  <span class="sec-num">02</span>
+  <div class="sec-text">
+    <span class="sec-title">数据分析和可视化</span>
+    <span class="sec-sub">Data Analysis & Visualization</span>
+  </div>
+  <span class="sec-arrow">▼</span>
+</summary>
+
+<div class="sec-body">
+
+  <details class="subsec">
+  <summary>
+    <span class="subsec-icon">📊</span>
+    SQL
+    <span class="subsec-arrow">▼</span>
+  </summary>
+  <div class="subsec-body">
+    <p>熟练运用<strong>SQL</strong>进行数据的提取、分析工作，并多次通过牛客网的SQL题库进行实战演练，正确率95%+。并且，结合所学知识进行拓展，将SQL与AI结合，创作出SQL代码生成的智能体：<a href="https://sql-generate-assist.nocode.host" target="_blank">https://sql-generate-assist.nocode.host</a>。</p>
+    <div class="mod-gallery">
+      <img src="assets/portfolio_full/image11.png" alt="SQL智能体-主界面" onclick="openLB(this.src)">
+      <img src="assets/portfolio_full/image12.png" alt="SQL智能体-项目列表" onclick="openLB(this.src)">
+    </div>
+  </div>
+  </details>
+
+  <details class="subsec">
+  <summary>
+    <span class="subsec-icon">📈</span>
+    Tableau
+    <span class="subsec-arrow">▼</span>
+  </summary>
+  <div class="subsec-body">
+    <p>熟练运用<strong>Tableau</strong>对数据进行可视化，作品已发布在Tableau Public：<a href="https://public.tableau.com" target="_blank">外卖数据可视化 | Tableau Public</a></p>
+    <div class="mod-gallery">
+      <img src="assets/portfolio_full/image17.png" alt="Tableau数据看板" onclick="openLB(this.src)">
+    </div>
+  </div>
+  </details>
+
+  <details class="subsec">
+  <summary>
+    <span class="subsec-icon">📋</span>
+    EXCEL
+    <span class="subsec-arrow">▼</span>
+  </summary>
+  <div class="subsec-body">
+    <p>我还能够熟练运用<strong>EXCEL</strong>的多种高级函数和功能，如vlookup、match、index、数据透视表等完成<strong>自动化报表</strong>的制作和<strong>数据分析</strong>。通过对EXCEL的熟练操作，独立开发了完善的自动化Excel分析模型，更好地进行比赛的市场分析和预测，具体模型如下图所示，前者用于展示、后者用于复杂的数据分析。</p>
+    <div class="mod-gallery">
+      <img src="assets/portfolio_full/image19.png" alt="Excel模型-展示用" onclick="openLB(this.src)">
+      <img src="assets/portfolio_full/image20.png" alt="Excel模型-分析用" onclick="openLB(this.src)">
+    </div>
+    <p style="margin-top:0.5rem;">飞书链接：<a href="https://siezqc4mx7f.feishu.cn/file/WpAjb9cyIoCw3dxY25QcvTbHnyd?from=from_copylink" target="_blank">https://siezqc4mx7f.feishu.cn/file/WpAjb9cyIoCw3dxY25QcvTbHnyd</a></p>
+  </div>
+  </details>
+
+</div>
+</details>
+
+<!-- ═══════════════════ 03 其他软件 ═══════════════════ -->
+<details class="sec">
+<summary>
+  <span class="sec-num">03</span>
+  <div class="sec-text">
+    <span class="sec-title">其他软件</span>
+    <span class="sec-sub">Software & Tools</span>
+  </div>
+  <span class="sec-arrow">▼</span>
+</summary>
+
+<div class="sec-body">
+
+  <div class="mod">
+    <div class="mod-title">工具软件 — 快速学习与上手</div>
+    <div class="mod-desc">我的学习能力较强，曾在两周内熟练掌握多种软件，能够对多种工具软件快速上手，如<strong>Axure</strong>、SPSS、AMOS、剪映、醒图、稿定设计、秀米等。</div>
+    <p style="margin:0.5rem 0;font-size:0.88rem;color:var(--text-secondary);">以Axure为例，我用Axure简单模拟了一下微信的主页、对话框、名片的使用场景，具体可以点击下面的链接进行体验：<a href="https://vcwlsd.axshare.com" target="_blank">https://vcwlsd.axshare.com</a>。</p>
+    <div class="mod-gallery">
+      <img src="assets/portfolio_full/image22.png" alt="Axure-微信名片" onclick="openLB(this.src)">
+      <img src="assets/portfolio_full/image23.png" alt="Axure-聊天对话" onclick="openLB(this.src)">
+      <img src="assets/portfolio_full/image24.png" alt="Axure-消息列表" onclick="openLB(this.src)">
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="mod-title">AI软件 — 辅助编程与创作</div>
+    <div class="mod-desc">我还熟练掌握多种<strong>AI软件</strong>，如：chatgpt、midjourney、kimi、文心一言等，能够熟练运用AI辅助操作<strong>python、markdown等编程语言</strong>。</div>
+  </div>
+
+</div>
+</details>
+
+<!-- ═══════════════════ 04 自媒体矩阵 ═══════════════════ -->
+<details class="sec">
+<summary>
+  <span class="sec-num">04</span>
+  <div class="sec-text">
+    <span class="sec-title">自媒体矩阵</span>
+    <span class="sec-sub">Social Media</span>
+  </div>
+  <span class="sec-arrow">▼</span>
+</summary>
+
+<div class="sec-body">
+
+  <p>首先，我具有一定的<strong>账号运营经历</strong>，在大众点评、抖音、小红书都有自己独立的自媒体账号，具有较强的<strong>网感</strong>。在<strong>文案撰写、标题选择、封面设计、图片美化、视频剪辑、拍摄</strong>方面有着丰富的实践经验。</p>
+
+  <details class="subsec">
+  <summary>
+    <span class="subsec-icon">🍽️</span>
+    大众点评账号运营
+    <span class="subsec-arrow">▼</span>
+  </summary>
+  <div class="subsec-body">
+    <p>目前主要运营着一个聚焦四川本地的<strong>大众点评账号，粉丝数过1000</strong>，期间发布了<strong>超过200篇笔记</strong>，其中<strong>单篇笔记的最高浏览量近40万</strong>，还有多篇浏览量过万的笔记，下方为3篇参考笔记。</p>
+    <div class="mod">
+      <div class="mod-title">3篇参考笔记</div>
+      <div class="mod-gallery">
+        <img src="大众点评1.jpg" alt="大众点评笔记1" onclick="openLB(this.src)">
+        <img src="大众点评2.jpg" alt="大众点评笔记2" onclick="openLB(this.src)">
+        <img src="大众点评3.jpg" alt="大众点评笔记3" onclick="openLB(this.src)">
+      </div>
+    </div>
+  </div>
+  </details>
+
+  <details class="subsec">
+  <summary>
+    <span class="subsec-icon">🎵</span>
+    抖音账号运营
+    <span class="subsec-arrow">▼</span>
+  </summary>
+  <div class="subsec-body">
+    <p>之前也有运营两个聚焦生活的<strong>抖音账号</strong>，粉丝数<strong>200+，</strong>单篇作品<strong>最高浏览量160万+，共有2篇百万播放量的作品，</strong>还有多篇作品浏览量过万，下方为4篇参考视频。</p>
+    <div class="mod">
+      <div class="mod-title">4篇参考视频</div>
+      <div class="mod-gallery">
+        <img src="抖音1.jpg" alt="抖音视频1" onclick="openLB(this.src)">
+        <img src="抖音2.jpg" alt="抖音视频2" onclick="openLB(this.src)">
+        <img src="抖音3.jpg" alt="抖音视频3" onclick="openLB(this.src)">
+        <img src="抖音4.jpg" alt="抖音视频4" onclick="openLB(this.src)">
+      </div>
+    </div>
+  </div>
+  </details>
+
+</div>
+</details>
+
+<!-- ═══════════════════ 05 创业经历 ═══════════════════ -->
+<details class="sec">
+<summary>
+  <span class="sec-num">05</span>
+  <div class="sec-text">
+    <span class="sec-title">创业经历</span>
+    <span class="sec-sub">Entrepreneurial Experience</span>
+  </div>
+  <span class="sec-arrow">▼</span>
+</summary>
+
+<div class="sec-body">
+
+  <div class="mod">
+    <div class="mod-title">校园备考资料整合与服务平台 — 创始人/核心运营者</div>
+    <div class="mod-text">
+      <h4><span class="h4-icon">🔍</span>洞察痛点与发起项目</h4>
+      <p>针对校园内高质量备考资料（名师PPT、复习笔记、历年真题）分散、获取困难、质量参差不齐的普遍痛点，独立发起并运营资料整合项目。</p>
+      <h4><span class="h4-icon">📦</span>资源整合与产品构建</h4>
+      <p>运用强大信息检索能力及既往积累，高效整合覆盖多学院、多专业的免费及付费稀缺资料（含独家渠道获取）。主导资料标准化整理、分类、存储（网盘结构化管理），建立清晰检索体系，显著提升交付效率。迭代策略：识别高价值稀缺资料后，迅速决策并采购，扩充资料库覆盖范围与深度。</p>
+      <h4><span class="h4-icon">💰</span>商业化运营与销售策略</h4>
+      <p>制定"高质量+高服务"溢价策略（单价20-30元），精准定位价格敏感度较低、追求效率的备考学生群体。实施套餐组合销售、跨学期预购折扣，提升客单价与用户粘性。设计"老带新"裂变机制（推荐新用户获赠真题），有效降低获客成本。</p>
+      <h4><span class="h4-icon">🤝</span>用户运营与体验优化</h4>
+      <p>首创"资料更新主动推送"售后机制，显著提升用户满意度与复购率。</p>
+      <h4><span class="h4-icon">📡</span>渠道优化与团队管理</h4>
+      <p>遭遇核心宣传渠道（校园墙）流量限制后，快速响应，策略性开设并运营第二账号，实现交替宣传维持曝光，规避高额广告费。因业务扩张引入合伙人（负责资料库结构化整理与维护），明确分工（7:3分成），提升运营效率。</p>
+      <div class="highlight-box">
+        <p><strong>🏆 关键成果：</strong>峰值日营收突破 <strong>1500+元</strong>。成功服务首都经济贸易大学 <strong>300+</strong> 名备考学生。构建覆盖 <strong>5+</strong> 个学院、<strong>35+</strong> 门核心课程的高质量备考资料库。资料获取时间缩短约 <strong>60%</strong>。通过精细化运营策略，在目标用户群体中建立良好口碑与品牌认知。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="mod-title">校园闲置物品回收与再销售 — 创始人/核心运营者 <span style="font-weight:400;font-size:0.85rem;color:var(--text-muted);">2024.05 – 2024.10</span></div>
+    <div class="mod-text">
+      <h4><span class="h4-icon">🔍</span>洞察痛点与项目启动</h4>
+      <p>观察到毕业季大量仍有使用价值的物品被丢弃，发起项目回收、清洁、转售给新生，解决资源浪费与新生购置成本问题。</p>
+      <h4><span class="h4-icon">🔄</span>货源渠道创新与优化</h4>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-label">阶段一</div>
+          <div class="tl-title">自主回收</div>
+          <div class="tl-desc">主动回收、清洗丢弃物品。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-label">阶段二</div>
+          <div class="tl-title">渠道升级</div>
+          <div class="tl-desc">与宿舍楼宿管阿姨建立独家合作，由阿姨在垃圾分类时筛选、暂存可用物品，实现稳定、高效、低成本"进货"，免除翻找负担。</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-label">阶段三</div>
+          <div class="tl-title">品类聚焦</div>
+          <div class="tl-desc">基于仓储与人力限制，实施品类聚焦策略，即重点运营高客单价电器（台灯、吹风机等，按新品5折定价且提供配送）及精选高质量/高性价比日用收纳品（价格低于PDD同款但不提供配送）。</div>
+        </div>
+      </div>
+      <h4><span class="h4-icon">📊</span>精细化运营与销售策略</h4>
+      <p>差异化定价与服务：电器主打性价比（新品5折）+ 免费送货上门（利用自有电动车及校园免费水电资源）；精选日用品主打低价走量（不送货）。用户信任与形象管理：策略性使用不同账号分时段发布，塑造"资深学长学姐转让自用物品"形象，增强信任感，规避"二道贩子"负面认知。</p>
+      <h4><span class="h4-icon">💡</span>成本控制</h4>
+      <p>最大化利用校园免费资源（电动车、水电），核心成本仅为人力时间；与宿管阿姨采用分成模式（50%），提高投入效率。</p>
+      <div class="highlight-box">
+        <p><strong>🏆 关键成果：</strong>成功搭建可持续的校园闲置物品回收-再销售闭环，显著减少资源浪费。为 <strong>100+</strong> 余名新生提供了高性价比的入学必需品，节省其购置成本。项目实现净收入约 <strong>1200元+</strong>（在低客单价、分成模式下验证模式可行性）。与 <strong>2栋</strong> 宿舍楼宿管阿姨建立稳定合作关系。</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</details>
+
+<!-- ═══════════════════ 06 休闲娱乐 ═══════════════════ -->
+<details class="sec">
+<summary>
+  <span class="sec-num">06</span>
+  <div class="sec-text">
+    <span class="sec-title">休闲娱乐</span>
+    <span class="sec-sub">Leisure & Interests</span>
+  </div>
+  <span class="sec-arrow">▼</span>
+</summary>
+
+<div class="sec-body">
+
+  <p>在娱乐上，我的涉猎范围较广，<strong>网络游戏、桌游、展览演出、密室逃脱、旅游</strong>等等。</p>
+
+  <div class="mod">
+    <div class="mod-title">游戏经历</div>
+    <div class="mod-text">
+      <p><strong>在游戏上，涉猎过的游戏种类较多</strong>。其中，场次和时长最多的两个游戏分别是：《王者荣耀》和《第五人格》。前者<strong>场次2000+，最高段位王者</strong>；后者场次<strong>1500+，最高段位四阶</strong>。所有玩过的游戏包括但不限于以下端游和手游：</p>
+      <ul>
+        <li><strong>RPG类游戏：</strong>阴阳师、哈利波特：魔法觉醒、燕云十六声、奇异人生、原神</li>
+        <li><strong>MMO类游戏：</strong>明日之后、逆水寒手游</li>
+        <li><strong>休闲类游戏：</strong>开心消消乐、植物大战僵尸、俄罗斯方块、纪念碑谷</li>
+        <li><strong>体育类游戏：</strong>QQ飞车</li>
+        <li><strong>二次元类游戏/女性向游戏：</strong>恋与制作人、奇迹暖暖、光与夜之恋、未定事件簿</li>
+        <li><strong>竞技类游戏：</strong>第五人格、荒野行动、永劫无间（手游版）、蛋仔派对、王者荣耀、CS:GO、守望先锋</li>
+        <li><strong>其他类游戏：</strong>我的世界（手游）、人类一败涂地、节奏大师、双人成行、鹅鸭杀、黑神话：悟空</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="mod-title">桌游</div>
+    <div class="mod-text">
+      <p>主要体验的有：<strong>血染钟楼、剧本杀、狼人杀、阿瓦隆等。</strong></p>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="mod-title">展览演出</div>
+    <div class="mod-text">
+      <p>参加过的项目包括但不限于<strong>喜剧、话剧、戏剧、互动剧场、脱口秀、音乐节、演唱会</strong>等。以下为部分举例：</p>
+      <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.6">草莓音乐节、开心麻花《瞎画艺术家》、开心麻花《双面奇才》、开心麻花《嘿！亚利桑那！》、开心麻花《开心聊斋·三生》、开心麻花《捞金晚宴》、开心麻花《疯狂理发店》、开心麻花《芳心之醉》、开心麻花《方橙市大侦探》、开心麻花《醉后赢家》、开心麻花《致命旋律》、开心麻花《燃烧》、开心麻花《牢友记》、《灯塔》、《阿波罗尼亚》、《朱莉小姐》、《花见小馆》、《奶奶的诗》、《熊猫》、《花重锦官城》、《成都》、《成都喜事》、《家长会》、《枪打出头鸟》、《阿强的葬礼》、《遗失的第24个白键》、《摘星辰》、《出口》、《卓文君》、《苏母》、《重返三星堆——古蜀王国奇幻之旅VR沉浸式展》等等。</p>
+    </div>
+  </div>
+
+  <div class="mod">
+    <div class="mod-title">密室逃脱</div>
+    <div class="mod-text">
+      <p>体验过不同主题和形式的密室，包括但不限于恐怖or温馨，NPC互动or纯机械解谜。如：《熄灯了》、《COME BACK》、《镇灵村》、《万肃监狱》、《留校》、《头号玩家》、《寄生虫》、《贞相大白2》等。</p>
+    </div>
+  </div>
+
+</div>
+</details>
+
+
+<script>
+function openLB(s){document.getElementById('lbImg').src=s;document.getElementById('lb').classList.add('on');}
+function closeLB(){document.getElementById('lb').classList.remove('on');}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLB();});
+</script>
+
+</body>
+</html>
